@@ -204,12 +204,12 @@ const firebaseConfig = {
   appId: "1:293412300091:web:88a2db177975ea1a3f831e"
 };
 /* ====== 2) ADMIN GMAIL(S) – must also be in firestore.rules ====== */
-const ADMIN_EMAILS = ["yourgmail@gmail.com"];
+const ADMIN_EMAILS = ["geenathhasinidu588@gmail.com"];
 /* ================================================================== */
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,onSnapshot,getDocs,writeBatch,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,onSnapshot,getDocs,writeBatch,serverTimestamp,query,orderBy,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,7 +270,7 @@ if(!configured){
         if(!ex.exists()){
           const st=await getDoc(statsRef), b=writeBatch(db);
           b.set(uref,{name:u.displayName||"",email:u.email||"",photo:u.photoURL||"",joined:serverTimestamp()});
-          if(st.exists())b.update(statsRef,{count:(st.data().count||0)+1});
+          b.set(statsRef,{count:increment(1)},{merge:true});
           await b.commit();
         }
       }catch(e){console.warn(e)}
@@ -321,7 +321,9 @@ $("#closeAdmin").onclick=closeAdmin;
 
 async function loadUsers(){
   const s=await getDocs(collection(db,"users"));
-  $("#userList").innerHTML=`<p style="color:var(--mu);margin-bottom:10px">${s.size} real sign-ins recorded</p>`+s.docs.map(d=>{const u=d.data();return `<div class="it"><div><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div></div>`}).join("");
+  // Keep the public counter in sync with the actual registered-user documents.
+  await setDoc(statsRef,{count:s.size},{merge:true});
+  $("#userList").innerHTML=`<p style="color:var(--mu);margin-bottom:10px">${s.size} registered users</p>`+s.docs.map(d=>{const u=d.data();return `<div class="it"><div><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div></div>`}).join("");
 }
 const save=async(path,data,msg)=>{try{await setDoc(doc(db,...path),data,{merge:true});toast(msg)}catch(e){toast("Not allowed – check admin email & rules")}};
 
