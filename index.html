@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIME LEADER – Free Tools, Optimizers, Emulators & APKs</title>
+<meta name="description" content="PRIME LEADER: free Windows optimizers, emulators, APKs and LUV V2Ray client.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--s1:#0d0e12;--s2:#14161c;--line:#232634;--tx:#f4f6fb;--mu:#98a0b5;--blue:#1e6bff;--green:#19d37a;--red:#e5323b;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:800;font-size:19px;letter-spacing:.5px}
+.logo b{color:var(--blue)}
+nav{display:flex;gap:4px;margin-left:12px}
+nav a{padding:7px 13px;border-radius:9px;color:var(--mu);font-weight:500;font-size:15px}
+nav a:hover{color:var(--tx);background:var(--s2)}
+.sp{flex:1}
+.users{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--s1)}
+.users i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(25,211,122,.18)}
+.users b{font-family:Sora;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--s2);font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#3a4060}
+.btn.pri{background:var(--blue);border-color:var(--blue)}
+.btn.pri:hover{background:#3a7fff}
+.btn.grn{background:var(--green);border-color:var(--green);color:#03150c}
+.btn.red{color:var(--red);border-color:rgba(229,50,59,.45);background:transparent}
+.btn.sm{padding:6px 12px;font-size:13px}
+.me{display:flex;align-items:center;gap:8px}
+.me img{width:32px;height:32px;border-radius:50%}
+.hero{padding:84px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,84px);line-height:1;font-weight:800;letter-spacing:-1.5px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--mu);font-size:18px;max-width:520px;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:8px}
+.panel .row{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px}
+.panel .row+.row{border-top:1px solid var(--line)}
+.ico{width:40px;height:40px;border-radius:11px;background:var(--s2);display:grid;place-items:center;font-family:Sora;font-weight:800;color:var(--blue);flex:none}
+.panel small{color:var(--mu)}
+section{padding:56px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+.head p{color:var(--mu)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:5px;background:var(--s1);border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+.tabs button{border:0;background:none;padding:8px 18px;border-radius:8px;cursor:pointer;color:var(--mu);font-weight:700}
+.tabs button.on{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:#34406b}
+.card h3{font-size:18px}
+.card p{color:var(--mu);font-size:15px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu)}
+.tag{padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--s2)}
+.tag.free{color:var(--green);border-color:rgba(25,211,122,.4)}
+.tag.paid{color:var(--red);border-color:rgba(229,50,59,.4)}
+.empty{color:var(--mu);padding:40px;text-align:center;border:1px dashed var(--line);border-radius:var(--r);margin-top:22px}
+.luv{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--s1)}
+.luv>div{padding:36px}
+.luv .l{border-right:1px solid var(--line)}
+.luv ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.luv li{padding-left:28px;position:relative}
+.luv li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.price{font:800 54px/1 Sora;color:var(--green);margin:6px 0 4px}
+.luv .r{display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(160deg,rgba(30,107,255,.16),transparent 60%)}
+.contact{text-align:center;border:1px solid var(--line);border-radius:20px;padding:48px 20px;background:var(--s1)}
+.contact .num{font:800 clamp(28px,5vw,44px) Sora;color:var(--blue);margin:10px 0 22px;display:block}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size:14px;text-align:center}
+.note{background:rgba(229,50,59,.08);border:1px solid rgba(229,50,59,.35);color:#ffb9bd;padding:10px 14px;border-radius:10px;margin:16px 0;font-size:14px}
+/* admin */
+#admin{display:none;padding:40px 0}
+.admin .tabs{margin-bottom:22px}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:20px}
+.form .full{grid-column:1/-1}
+.form label{display:grid;gap:5px;font-size:13px;color:var(--mu)}
+.form input,.form select,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.form textarea{min-height:90px;resize:vertical}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);margin-bottom:8px}
+.list .it div{flex:1;min-width:0}
+.list .it small{color:var(--mu);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:#03150c;font-weight:700;padding:10px 18px;border-radius:10px;display:none;z-index:50}
+@media(max-width:820px){.hero,.luv{grid-template-columns:1fr}.luv .l{border-right:0;border-bottom:1px solid var(--line)}nav{display:none}.form{grid-template-columns:1fr}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#top">PRIME <b>LEADER</b></a>
+  <nav><a href="#downloads">Downloads</a><a href="#luv">LUV V2Ray</a><a href="#contact">Contact</a></nav>
+  <div class="sp"></div>
+  <div class="users" title="Registered users"><i></i>Users <b id="ucount">0</b></div>
+  <div id="auth"></div>
+</div></header>
+
+<main id="top">
+<div class="wrap" id="site">
+  <div id="cfgnote"></div>
+  <div class="hero">
+    <div>
+      <h1>PRIME<br><span>LEADER</span></h1>
+      <p>Free tools for Windows, emulators and Android. Optimizers, APKs and the LUV V2Ray client, all in one place.</p>
+      <div class="cta"><a class="btn pri" href="#downloads">Browse downloads</a><a class="btn" href="#luv">Get LUV V2Ray</a></div>
+    </div>
+    <div class="panel" id="latest"></div>
+  </div>
+
+  <section id="downloads">
+    <div class="head"><div><h2>Downloads</h2><p>Pick a category, then download.</p></div><div class="tabs" id="cats"></div></div>
+    <div class="grid" id="items"></div>
+  </section>
+
+  <section id="luv">
+    <div class="luv">
+      <div class="l">
+        <span class="tag">Premium VPN client</span>
+        <h2 style="margin-top:12px" id="luvTitle">LUV V2Ray Client</h2>
+        <p style="color:var(--mu);margin-top:8px" id="luvDesc"></p>
+        <ul id="luvFeat"></ul>
+      </div>
+      <div class="r">
+        <small style="color:var(--mu)">Price</small>
+        <div class="price" id="luvPrice">–</div>
+        <a class="btn grn" id="luvCall" href="#">Call to buy</a>
+        <a class="btn" id="luvWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Contact PRIME LEADER</h2>
+      <a class="num" id="cnum" href="#">072 820 1840</a>
+      <a class="btn pri" id="cbtn" href="#">Call now</a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap admin" id="admin">
+  <div class="head"><div><h2>Admin panel</h2><p id="adminWho"></p></div><button class="btn" id="closeAdmin">Back to site</button></div>
+  <div class="tabs" id="atabs"><button data-t="a1" class="on">Downloads</button><button data-t="a2">LUV V2Ray</button><button data-t="a3">Users</button><button data-t="a4">Site</button></div>
+
+  <div id="a1">
+    <form class="form" id="itemForm">
+      <input type="hidden" name="id">
+      <label>Title<input name="title" required></label>
+      <label>Category<select name="cat" id="catSel"></select></label>
+      <label class="full">Description<textarea name="desc"></textarea></label>
+      <label class="full">Download link (direct, Mediafire, Drive, GitHub release)<input name="url" type="url" required></label>
+      <label>Version<input name="ver" placeholder="1.0"></label>
+      <label>Size<input name="size" placeholder="25 MB"></label>
+      <label>Price (empty = Free)<input name="price" placeholder="Rs. 500"></label>
+      <div style="display:flex;gap:10px;align-items:end"><button class="btn grn" type="submit">Save item</button><button class="btn" type="button" id="resetItem">Clear</button></div>
+    </form>
+    <div class="list" id="adminItems"></div>
+  </div>
+
+  <div id="a2" hidden>
+    <form class="form" id="luvForm">
+      <label>Title<input name="luvTitle"></label>
+      <label>Price<input name="luvPrice" placeholder="Rs. 1,500 / month"></label>
+      <label class="full">Description<textarea name="luvDesc"></textarea></label>
+      <label class="full">Features (one per line)<textarea name="luvFeat" style="min-height:140px"></textarea></label>
+      <button class="btn grn" type="submit">Save LUV V2Ray</button>
+    </form>
+  </div>
+
+  <div id="a3" hidden>
+    <form class="form" id="countForm">
+      <label>Users count shown on the site<input name="count" type="number" min="0"></label>
+      <div style="display:flex;align-items:end"><button class="btn grn" type="submit">Set count</button></div>
+    </form>
+    <div class="list" id="userList"></div>
+  </div>
+
+  <div id="a4" hidden>
+    <form class="form" id="siteForm">
+      <label>Contact number<input name="contact" placeholder="072 820 1840"></label>
+      <label>Categories (comma separated)<input name="cats" placeholder="Optimize, Emulator, APK"></label>
+      <button class="btn grn" type="submit">Save site settings</button>
+    </form>
+  </div>
+</div>
+</main>
+<footer>© <span id="yr"></span> PRIME LEADER. All rights reserved.</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ====== 1) PASTE YOUR FIREBASE CONFIG HERE (see setup guide) ====== */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+/* ====== 2) ADMIN GMAIL(S) – must also be in firestore.rules ====== */
+const ADMIN_EMAILS = ["yourgmail@gmail.com"];
+/* ================================================================== */
+
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,onSnapshot,getDocs,writeBatch,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)};
+$("#yr").textContent=new Date().getFullYear();
+
+const DEF={contact:"072 820 1840",cats:"Optimize, Emulator, APK",luvTitle:"LUV V2Ray Client",luvPrice:"Contact for price",
+ luvDesc:"A fast, clean V2Ray VPN client for Windows with a dark blue interface and one-click connect.",
+ luvFeat:"One-click connect\nFast, stable servers\nClean dark + blue interface\nEasy setup and support"};
+let site={...DEF}, items=[], count=0, cat="", user=null, isAdmin=false;
+const configured=!firebaseConfig.apiKey.startsWith("YOUR");
+let db,auth,statsRef;
+
+const cats=()=>site.cats.split(",").map(s=>s.trim()).filter(Boolean);
+const tel=()=>site.contact.replace(/\D/g,"");
+const wa=()=>{let n=tel();if(n.startsWith("0"))n="94"+n.slice(1);return "https://wa.me/"+n};
+
+function render(){
+  $("#ucount").textContent=count.toLocaleString();
+  const c=cats(); if(!cat||!c.includes(cat))cat=c[0]||"";
+  $("#cats").innerHTML=c.map(x=>`<button data-c="${esc(x)}" class="${x===cat?"on":""}">${esc(x)}</button>`).join("");
+  const list=items.filter(i=>i.cat===cat);
+  $("#items").innerHTML=list.length?list.map(i=>`<article class="card">
+    <h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>
+    <div class="meta"><span class="tag ${i.price?"paid":"free"}">${i.price?esc(i.price):"Free"}</span>${i.ver?`<span class="tag">v${esc(i.ver)}</span>`:""}${i.size?`<span class="tag">${esc(i.size)}</span>`:""}</div>
+    <a class="btn ${i.price?"":"grn"}" href="${esc(i.url)}" target="_blank" rel="noopener">${i.price?"Get it":"Download"}</a></article>`).join("")
+    :`<div class="empty" style="grid-column:1/-1">Nothing in ${esc(cat)} yet. Check back soon.</div>`;
+  $("#latest").innerHTML=items.slice(0,3).map(i=>`<div class="row"><div class="ico">${esc(i.title[0]||"P")}</div><div><b>${esc(i.title)}</b><br><small>${esc(i.cat)} · ${i.price?esc(i.price):"Free"}</small></div></div>`).join("")||`<div class="row"><div class="ico">P</div><div><b>Tools coming soon</b><br><small>New downloads appear here</small></div></div>`;
+  $("#luvTitle").textContent=site.luvTitle; $("#luvDesc").textContent=site.luvDesc; $("#luvPrice").textContent=site.luvPrice;
+  $("#luvFeat").innerHTML=site.luvFeat.split("\n").filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("");
+  $("#luvCall").href="tel:+"+(tel().startsWith("0")?"94"+tel().slice(1):tel()); $("#luvWa").href=wa();
+  $("#cnum").textContent=site.contact; $("#cnum").href=$("#luvCall").href; $("#cbtn").href=$("#luvCall").href;
+  $("#catSel").innerHTML=c.map(x=>`<option>${esc(x)}</option>`).join("");
+  $("#adminItems").innerHTML=items.map(i=>`<div class="it"><div><b>${esc(i.title)}</b><small>${esc(i.cat)} · ${esc(i.url)}</small></div><button class="btn sm" data-e="${i.id}">Edit</button><button class="btn sm red" data-d="${i.id}">Delete</button></div>`).join("")||`<div class="empty">No items yet. Add your first tool above.</div>`;
+}
+
+function renderAuth(){
+  $("#auth").innerHTML=user?`<div class="me"><img src="${esc(user.photoURL||"")}" alt=""><span class="hide-sm">${esc(user.displayName||"")}</span>${isAdmin?`<button class="btn sm pri" id="openAdmin">Admin</button>`:""}<button class="btn sm" id="out">Log out</button></div>`
+  :`<button class="btn sm" id="login">Sign in with Google</button>`;
+}
+
+if(!configured){
+  $("#cfgnote").innerHTML=`<div class="note">Firebase is not set up yet. Paste your Firebase config in index.html to enable login, admin panel and live data.</div>`;
+  render(); renderAuth();
+  $("#login")?.addEventListener("click",()=>toast("Set up Firebase first"));
+}else{
+  const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
+  statsRef=doc(db,"stats","main");
+  onSnapshot(statsRef,s=>{count=s.exists()?(s.data().count||0):0;render()});
+  onSnapshot(doc(db,"settings","site"),s=>{site={...DEF,...(s.data()||{})};render()});
+  onSnapshot(query(collection(db,"items"),orderBy("created","desc")),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  onAuthStateChanged(auth,async u=>{
+    user=u; isAdmin=!!u&&ADMIN_EMAILS.includes((u.email||"").toLowerCase()); renderAuth();
+    if(u){
+      try{
+        const uref=doc(db,"users",u.uid), ex=await getDoc(uref);
+        if(!ex.exists()){
+          const st=await getDoc(statsRef), b=writeBatch(db);
+          b.set(uref,{name:u.displayName||"",email:u.email||"",photo:u.photoURL||"",joined:serverTimestamp()});
+          if(st.exists())b.update(statsRef,{count:(st.data().count||0)+1});
+          await b.commit();
+        }
+      }catch(e){console.warn(e)}
+    }
+    if(!isAdmin)closeAdmin();
+  });
+}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,a"); if(!t)return;
+  if(t.id==="login"){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(x){toast("Login cancelled")}}
+  if(t.id==="out"){await signOut(auth)}
+  if(t.id==="openAdmin"){openAdmin()}
+  if(t.dataset.c){cat=t.dataset.c;render()}
+  if(t.dataset.e){const i=items.find(x=>x.id===t.dataset.e),f=$("#itemForm");for(const k of["title","cat","desc","url","ver","size","price"])f[k].value=i[k]||"";f.id.value=i.id;scrollTo({top:0,behavior:"smooth"})}
+  if(t.dataset.d&&confirm("Delete this item?")){await deleteDoc(doc(db,"items",t.dataset.d));toast("Deleted")}
+  if(t.dataset.t){$$("#atabs button").forEach(b=>b.classList.toggle("on",b===t));["a1","a2","a3","a4"].forEach(id=>$("#"+id).hidden=id!==t.dataset.t);if(t.dataset.t==="a3")loadUsers()}
+});
+
+function openAdmin(){
+  $("#site").style.display="none";$("#admin").style.display="block";
+  $("#adminWho").textContent="Signed in as "+user.email;
+  const f=$("#luvForm");f.luvTitle.value=site.luvTitle;f.luvPrice.value=site.luvPrice;f.luvDesc.value=site.luvDesc;f.luvFeat.value=site.luvFeat;
+  $("#countForm").count.value=count;$("#siteForm").contact.value=site.contact;$("#siteForm").cats.value=site.cats;
+  getDoc(statsRef).then(s=>{if(!s.exists())setDoc(statsRef,{count:0})});
+  scrollTo(0,0);
+}
+function closeAdmin(){$("#admin").style.display="none";$("#site").style.display="block"}
+$("#closeAdmin").onclick=closeAdmin;
+
+async function loadUsers(){
+  const s=await getDocs(collection(db,"users"));
+  $("#userList").innerHTML=`<p style="color:var(--mu);margin-bottom:10px">${s.size} real sign-ins recorded</p>`+s.docs.map(d=>{const u=d.data();return `<div class="it"><div><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div></div>`}).join("");
+}
+const save=async(path,data,msg)=>{try{await setDoc(doc(db,...path),data,{merge:true});toast(msg)}catch(e){toast("Not allowed – check admin email & rules")}};
+
+$("#itemForm").onsubmit=async e=>{e.preventDefault();const f=e.target,d={};
+  for(const k of["title","cat","desc","url","ver","size","price"])d[k]=f[k].value.trim();
+  try{
+    if(f.id.value)await setDoc(doc(db,"items",f.id.value),d,{merge:true});
+    else await addDoc(collection(db,"items"),{...d,created:serverTimestamp()});
+    f.reset();f.id.value="";toast("Saved");
+  }catch(x){toast("Not allowed – check admin email & rules")}};
+$("#resetItem").onclick=()=>{const f=$("#itemForm");f.reset();f.id.value=""};
+$("#luvForm").onsubmit=e=>{e.preventDefault();const f=e.target;save(["settings","site"],{luvTitle:f.luvTitle.value,luvPrice:f.luvPrice.value,luvDesc:f.luvDesc.value,luvFeat:f.luvFeat.value},"LUV V2Ray saved")};
+$("#siteForm").onsubmit=e=>{e.preventDefault();const f=e.target;save(["settings","site"],{contact:f.contact.value,cats:f.cats.value},"Site saved")};
+$("#countForm").onsubmit=e=>{e.preventDefault();save(["stats","main"],{count:Math.max(0,parseInt(e.target.count.value)||0)},"Count updated")};
+if(location.hash==="#admin"){addEventListener("load",()=>setTimeout(()=>{if(isAdmin)openAdmin()},1500))}
+</script>
+</body>
+</html>
