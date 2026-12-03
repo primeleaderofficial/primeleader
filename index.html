@@ -281,7 +281,24 @@ if(!configured){
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button,a"); if(!t)return;
-  if(t.id==="login"){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(x){toast("Login cancelled")}}
+  if(t.id==="login"){
+    try{
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      await signInWithPopup(auth,provider);
+    }catch(x){
+      console.error("Google sign-in failed:", x.code, x.message, x);
+      const messages = {
+        "auth/popup-closed-by-user":"Google login popup was closed before sign-in finished.",
+        "auth/popup-blocked":"Your browser blocked the Google login popup. Allow popups for this site and try again.",
+        "auth/unauthorized-domain":"This website domain is not authorized in Firebase Authentication.",
+        "auth/operation-not-allowed":"Google sign-in is disabled. Enable Google in Firebase Authentication > Sign-in method.",
+        "auth/network-request-failed":"Network error. Check your internet connection and try again.",
+        "auth/cancelled-popup-request":"Another login popup is already open. Close it and try again."
+      };
+      toast(messages[x.code] || ("Google login failed: " + (x.code || x.message || "Unknown error")));
+    }
+  }
   if(t.id==="out"){await signOut(auth)}
   if(t.id==="openAdmin"){openAdmin()}
   if(t.dataset.c){cat=t.dataset.c;render()}
