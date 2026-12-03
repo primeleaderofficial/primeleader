@@ -221,6 +221,7 @@ let site={...DEF}, items=[], count=0, cat="", user=null, isAdmin=false;
 const configured=!firebaseConfig.apiKey.startsWith("YOUR");
 let db,auth,statsRef;
 
+const src=u=>{u=(u||"").toLowerCase();return u.includes("drive.google")||u.includes("docs.google")?"Google Drive":u.includes("mediafire")?"MediaFire":u.includes("mega.")?"MEGA":u.includes("github")?"GitHub":u.includes("t.me")?"Telegram":"Direct link"};
 const cats=()=>site.cats.split(",").map(s=>s.trim()).filter(Boolean);
 const tel=()=>site.contact.replace(/\D/g,"");
 const wa=()=>{let n=tel();if(n.startsWith("0"))n="94"+n.slice(1);return "https://wa.me/"+n};
@@ -232,8 +233,8 @@ function render(){
   const list=items.filter(i=>i.cat===cat);
   $("#items").innerHTML=list.length?list.map(i=>`<article class="card">
     <h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p>
-    <div class="meta"><span class="tag ${i.price?"paid":"free"}">${i.price?esc(i.price):"Free"}</span>${i.ver?`<span class="tag">v${esc(i.ver)}</span>`:""}${i.size?`<span class="tag">${esc(i.size)}</span>`:""}</div>
-    <a class="btn ${i.price?"":"grn"}" href="${esc(i.url)}" target="_blank" rel="noopener">${i.price?"Get it":"Download"}</a></article>`).join("")
+    <div class="meta"><span class="tag ${i.price?"paid":"free"}">${i.price?esc(i.price):"Free"}</span>${i.ver?`<span class="tag">v${esc(i.ver)}</span>`:""}${i.size?`<span class="tag">${esc(i.size)}</span>`:""}<span class="tag">${src(i.url)}</span></div>
+    <button class="btn ${i.price?"":"grn"}" data-go="${i.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>${i.price?"Get it":"Download"}</button></article>`).join("")
     :`<div class="empty" style="grid-column:1/-1">Nothing in ${esc(cat)} yet. Check back soon.</div>`;
   $("#latest").innerHTML=items.slice(0,3).map(i=>`<div class="row"><div class="ico">${esc(i.title[0]||"P")}</div><div><b>${esc(i.title)}</b><br><small>${esc(i.cat)} · ${i.price?esc(i.price):"Free"}</small></div></div>`).join("")||`<div class="row"><div class="ico">P</div><div><b>Tools coming soon</b><br><small>New downloads appear here</small></div></div>`;
   $("#luvTitle").textContent=site.luvTitle; $("#luvDesc").textContent=site.luvDesc; $("#luvPrice").textContent=site.luvPrice;
@@ -282,6 +283,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="out"){await signOut(auth)}
   if(t.id==="openAdmin"){openAdmin()}
   if(t.dataset.c){cat=t.dataset.c;render()}
+  if(t.dataset.go){const i=items.find(x=>x.id===t.dataset.go);if(i)window.open(i.url,"_blank","noopener")}
   if(t.dataset.e){const i=items.find(x=>x.id===t.dataset.e),f=$("#itemForm");for(const k of["title","cat","desc","url","ver","size","price"])f[k].value=i[k]||"";f.id.value=i.id;scrollTo({top:0,behavior:"smooth"})}
   if(t.dataset.d&&confirm("Delete this item?")){await deleteDoc(doc(db,"items",t.dataset.d));toast("Deleted")}
   if(t.dataset.t){$$("#atabs button").forEach(b=>b.classList.toggle("on",b===t));["a1","a2","a3","a4"].forEach(id=>$("#"+id).hidden=id!==t.dataset.t);if(t.dataset.t==="a3")loadUsers()}
