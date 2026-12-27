@@ -90,35 +90,73 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:#03150c;font-weight:700;padding:10px 18px;border-radius:10px;display:none;z-index:50}
 @media(max-width:820px){.hero,.luv{grid-template-columns:1fr}.luv .l{border-right:0;border-bottom:1px solid var(--line)}nav{display:none}.form{grid-template-columns:1fr}.hero{padding-top:48px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* calm dark theme */
+:root{--bg:#0b0d11;--s1:#13161c;--s2:#1a1e26;--line:#272c36;--mu:#9aa2b1;--blue:#6cc4ff;--green:#6cc4ff}
+header{background:rgba(11,13,17,.92)}
+nav a.on,.tabs button.on{background:var(--s2);color:var(--blue)}
+.btn.pri,.btn.grn{background:var(--blue);border-color:var(--blue);color:#07131f}
+.btn.pri:hover,.btn.grn:hover{background:#93d4ff}
+.page{animation:in .4s ease}.page[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+section{min-height:65vh}
+.scene{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#10131a}
+.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt{margin-top:4px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ev .card{border-left:3px solid var(--blue)}.ev time{color:var(--blue);font-weight:700;font-size:14px}
+#gate{text-align:center;margin:56px auto;max-width:520px;padding:44px 24px;background:var(--s1);border:1px solid var(--line);border-radius:18px}
+#gate p{color:var(--mu);margin:10px 0 22px}
+@media(max-width:820px){.bar{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:10px}nav{display:flex;order:9;width:100%;margin:0;overflow-x:auto}nav a{white-space:nowrap}.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* christmas-start */
+#xbg,#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#xbg{background:radial-gradient(ellipse at 50% -10%,#1d3357,#0b1020 60%,#090c14)}
+#xbg svg{position:absolute;bottom:0;left:0;width:100%;height:130px}
+.lights{display:flex;justify-content:space-between;height:14px;overflow:hidden;border-top:1px solid #3a4a3f}
+.lights i{width:7px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 9px var(--c);animation:blink 2.4s ease-in-out infinite}
+.lights i:nth-child(3n+1){--c:#ff6b61}.lights i:nth-child(3n+2){--c:#ffd27a;animation-delay:.8s}.lights i:nth-child(3n){--c:#7fd6a4;animation-delay:1.6s}
+@keyframes blink{50%{opacity:.25}}
+#snow{z-index:40}
+/* christmas-end */
 </style>
 </head>
 <body>
+<div id="xbg" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice"><path fill="#12251f" d="M20 120l21 0l-21 -70l-21 70zM70 120l32 0l-32 -105l-32 105zM125 120l16 0l-16 -55l-16 55zM330 120l14 0l-14 -45l-14 45zM900 120l18 0l-18 -60l-18 60zM1080 120l15 0l-15 -50l-15 50zM1130 120l33 0l-33 -110l-33 110zM1180 120l22 0l-22 -75l-22 75z"/><path fill="#dfe9f7" opacity=".22" d="M0 112Q200 90 420 115T820 108T1200 112V130H0z"/></svg></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <header><div class="wrap bar">
-  <a class="logo" href="#top">PRIME <b>LEADER</b></a>
-  <nav><a href="#downloads">Downloads</a><a href="#luv">LUV V2Ray</a><a href="#contact">Contact</a></nav>
+  <a class="logo" href="#home">PRIME <b>LEADER</b></a>
+  <nav><a href="#home">Home</a><a href="#downloads">Downloads</a><a href="#luv">LUV V2Ray</a><a href="#contact">Contact</a></nav>
   <div class="sp"></div>
   <div class="users" title="Registered users"><i></i>Users <b id="ucount">0</b></div>
   <div id="auth"></div>
-</div></header>
+</div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 
 <main id="top">
 <div class="wrap" id="site">
   <div id="cfgnote"></div>
-  <div class="hero">
+  <div class="hero page" data-p="home">
     <div>
       <h1>PRIME<br><span>LEADER</span></h1>
-      <p>Free tools for Windows, emulators and Android. Optimizers, APKs and the LUV V2Ray client, all in one place.</p>
-      <div class="cta"><a class="btn pri" href="#downloads">Browse downloads</a><a class="btn" href="#luv">Get LUV V2Ray</a></div>
+      <p>Free Fire tools, emulator optimizers, APKs and the LUV V2Ray client. Use the menu above to open each page.</p>
+      <a class="btn pri yt" href="https://youtube.com/@primeleaderofficial?si=cMhc-mcMTTWHJgVf" target="_blank" rel="noopener">▶ Watch on YouTube</a>
     </div>
-    <div class="panel" id="latest"></div>
+    <div class="scene"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="300" fill="#10131a"/><circle cx="295" cy="85" r="46" fill="#6cc4ff" opacity=".85"/>
+<path d="M0 215L70 140l45 45 60-70 75 90 55-50 95 80v65H0z" fill="#1b202b"/>
+<path d="M0 245h30v-35h25v20h20v-45h30v60h40v-25h35v30h60v-50h28v35h32v-20h40v35h60v50H0z" fill="#090b0f"/>
+<g fill="#040507"><circle cx="112" cy="163" r="13"/><path d="M96 180q16-9 32 0l8 42-11 3-4-20-1 30 10 48h-15l-9-40-10 40H81l11-52-2-28-9 22-10-5 12-33z"/><path d="M92 196l78-22 3 8-30 10 4 12-9 2-6-11-37 11z"/></g></svg><img id="heroImg" alt="" hidden><canvas id="fx" width="400" height="300" aria-hidden="true"></canvas></div>
   </div>
 
-  <section id="downloads">
+  <section class="page" data-p="home" style="min-height:0"><div class="head"><div><h2>Upcoming events</h2><p>Tournaments, giveaways and new releases.</p></div></div><div class="ev" id="events"></div></section>
+
+  <div class="page" data-p="gate" id="gate" hidden><h2>Sign in to continue</h2><p id="gateMsg"></p><button class="btn pri" data-login id="gateBtn">Sign in with Google</button></div>
+
+  <section class="page" data-p="downloads" hidden>
     <div class="head"><div><h2>Downloads</h2><p>Pick a category, then download.</p></div><div class="tabs" id="cats"></div></div>
     <div class="grid" id="items"></div>
   </section>
 
-  <section id="luv">
+  <section class="page" data-p="luv" hidden>
     <div class="luv">
       <div class="l">
         <span class="tag">Premium VPN client</span>
@@ -135,7 +173,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size
     </div>
   </section>
 
-  <section id="contact">
+  <section class="page" data-p="contact" hidden>
     <div class="contact">
       <h2>Contact PRIME LEADER</h2>
       <a class="num" id="cnum" href="#">072 820 1840</a>
@@ -146,7 +184,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size
 
 <div class="wrap admin" id="admin">
   <div class="head"><div><h2>Admin panel</h2><p id="adminWho"></p></div><button class="btn" id="closeAdmin">Back to site</button></div>
-  <div class="tabs" id="atabs"><button data-t="a1" class="on">Downloads</button><button data-t="a2">LUV V2Ray</button><button data-t="a3">Users</button><button data-t="a4">Site</button></div>
+  <div class="tabs" id="atabs"><button data-t="a1" class="on">Downloads</button><button data-t="a2">LUV V2Ray</button><button data-t="a3">Users</button><button data-t="a4">Site</button><button data-t="a5">Events</button></div>
 
   <div id="a1">
     <form class="form" id="itemForm">
@@ -185,14 +223,51 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mu);font-size
     <form class="form" id="siteForm">
       <label>Contact number<input name="contact" placeholder="072 820 1840"></label>
       <label>Categories (comma separated)<input name="cats" placeholder="Optimize, Emulator, APK"></label>
+      <label class="full">Main page picture link (empty = default art)<input name="heroImg" type="url"></label>
       <button class="btn grn" type="submit">Save site settings</button>
     </form>
+  </div>
+
+  <div id="a5" hidden>
+    <form class="form" id="evForm">
+      <input type="hidden" name="id">
+      <label>Event name<input name="title" required></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label class="full">Details<textarea name="desc"></textarea></label>
+      <label class="full">Link (optional)<input name="link" type="url"></label>
+      <button class="btn grn" type="submit">Save event</button><button class="btn" type="reset">Clear</button>
+    </form>
+    <div class="list" id="adminEvents"></div>
   </div>
 </div>
 </main>
 <footer>© <span id="yr"></span> PRIME LEADER. All rights reserved.</footer>
 <div class="toast" id="toast"></div>
 
+<script>
+(()=>{const c=document.getElementById("fx"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const line=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+function draw(ms){const t=ms/1000;g.clearRect(0,0,400,300);
+ const x=(t*55)%520-60;g.fillStyle="#c9ced8";g.fillRect(x,32,42,7);g.fillRect(x+15,22,7,27);g.fillRect(x,27,5,6);
+ for(let i=0;i<3;i++){const k=(t/7+i/3)%1,px=170+i*80+Math.sin(t*1.5+i*2)*12,py=45+k*200;
+  g.globalAlpha=Math.min(1,(1-k)*4,k*8);g.fillStyle="#6cc4ff";g.beginPath();g.arc(px,py,13,Math.PI,0);g.fill();
+  g.strokeStyle="#c9ced8";g.lineWidth=1;line(px-13,py,px,py+18,px+13,py);g.fillStyle="#fff";g.fillRect(px-3,py+16,6,11);g.globalAlpha=1}
+ g.strokeStyle="#6cc4ff";g.lineWidth=2;g.beginPath();g.ellipse(230,262,150-(t*9)%100,(150-(t*9)%100)*.2,0,0,7);g.stroke();
+ const cx=320+Math.sin(t)*30,cy=165+Math.cos(t*1.3)*25;g.strokeStyle="#ff5a4f";g.beginPath();g.arc(cx,cy,11,0,7);g.stroke();
+ line(cx-18,cy,cx-6,cy);line(cx+6,cy,cx+18,cy);line(cx,cy-18,cx,cy-6);line(cx,cy+6,cx,cy+18);
+ if(!still)requestAnimationFrame(draw)}
+draw(2500);})();
+</script>
+<script>
+(()=>{const c=document.getElementById("snow"),g=c.getContext("2d");
+let W,H,f=[];const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;
+ f=Array.from({length:Math.min(160,W/8|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3,p:Math.random()*7}))};
+addEventListener("resize",size);size();
+(function fall(t){g.clearRect(0,0,W,H);g.fillStyle="#fff";
+ for(const k of f){k.y+=.4+k.r*.25;k.x+=Math.sin(t/1400+k.p)*.35;if(k.y>H){k.y=-5;k.x=Math.random()*W}
+  g.globalAlpha=.35+k.r/10;g.beginPath();g.arc(k.x,k.y,k.r,0,7);g.fill()}
+ requestAnimationFrame(fall)})(0);})();
+</script>
 <script type="module">
 /* ====== 1) PASTE YOUR FIREBASE CONFIG HERE (see setup guide) ====== */
 const firebaseConfig = {
@@ -216,12 +291,21 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)};
 $("#yr").textContent=new Date().getFullYear();
 
-const DEF={contact:"072 820 1840",cats:"Optimize, Emulator, APK",luvTitle:"LUV V2Ray Client",luvPrice:"Contact for price",
+const DEF={contact:"072 820 1840",cats:"Optimize, Emulator, APK",events:[],heroImg:"",luvTitle:"LUV V2Ray Client",luvPrice:"Contact for price",
  luvDesc:"A fast, clean V2Ray VPN client for Windows with a dark blue interface and one-click connect.",
  luvFeat:"One-click connect\nFast, stable servers\nClean dark + blue interface\nEasy setup and support"};
 let site={...DEF}, items=[], count=0, cat="", user=null, isAdmin=false;
 const configured=!firebaseConfig.apiKey.startsWith("YOUR");
-let db,auth,statsRef;
+let db,auth,statsRef,ready=false,stopItems=null;
+
+function route(){
+  const h=location.hash.slice(1), p=["downloads","luv","contact"].includes(h)?h:"home";
+  const locked=(p==="downloads"||p==="luv")&&!user, show=locked?"gate":p;
+  $$(".page").forEach(el=>el.hidden=el.dataset.p!==show);
+  $$("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p));
+  $("#gateMsg").textContent=ready?"Sign in with Google to open the "+(p==="luv"?"LUV V2Ray":"Downloads")+" page.":"Checking your sign-in…";
+  $("#gateBtn").hidden=!ready;
+}
 
 const src=u=>{u=(u||"").toLowerCase();return u.includes("drive.google")||u.includes("docs.google")?"Google Drive":u.includes("mediafire")?"MediaFire":u.includes("mega.")?"MEGA":u.includes("github")?"GitHub":u.includes("t.me")?"Telegram":"Direct link"};
 const cats=()=>site.cats.split(",").map(s=>s.trim()).filter(Boolean);
@@ -238,7 +322,10 @@ function render(){
     <div class="meta"><span class="tag ${i.price?"paid":"free"}">${i.price?esc(i.price):"Free"}</span>${i.ver?`<span class="tag">v${esc(i.ver)}</span>`:""}${i.size?`<span class="tag">${esc(i.size)}</span>`:""}<span class="tag">${src(i.url)}</span></div>
     <button class="btn ${i.price?"":"grn"}" data-go="${i.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>${i.price?"Get it":"Download"}</button></article>`).join("")
     :`<div class="empty" style="grid-column:1/-1">Nothing in ${esc(cat)} yet. Check back soon.</div>`;
-  $("#latest").innerHTML=items.slice(0,3).map(i=>`<div class="row"><div class="ico">${esc(i.title[0]||"P")}</div><div><b>${esc(i.title)}</b><br><small>${esc(i.cat)} · ${i.price?esc(i.price):"Free"}</small></div></div>`).join("")||`<div class="row"><div class="ico">P</div><div><b>Tools coming soon</b><br><small>New downloads appear here</small></div></div>`;
+  const evs=[...(site.events||[])].sort((a,b)=>a.date.localeCompare(b.date)), today=new Date().toLocaleDateString("en-CA");
+  $("#events").innerHTML=evs.filter(v=>v.date>=today).map(v=>`<article class="card"><time>${esc(v.date)}</time><h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p>${/^https?:/i.test(v.link)?`<a class="btn sm" href="${esc(v.link)}" target="_blank" rel="noopener">Open link</a>`:""}</article>`).join("")||`<div class="empty">No upcoming events yet.</div>`;
+  $("#adminEvents").innerHTML=evs.map(v=>`<div class="it"><div><b>${esc(v.title)}</b><small>${esc(v.date)}</small></div><button class="btn sm" data-ee="${v.id}">Edit</button><button class="btn sm red" data-ed="${v.id}">Delete</button></div>`).join("");
+  const hi=$("#heroImg");hi.hidden=!site.heroImg;if(site.heroImg)hi.src=site.heroImg;
   $("#luvTitle").textContent=site.luvTitle; $("#luvDesc").textContent=site.luvDesc; $("#luvPrice").textContent=site.luvPrice;
   $("#luvFeat").innerHTML=site.luvFeat.split("\n").filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("");
   $("#luvCall").href="tel:+"+(tel().startsWith("0")?"94"+tel().slice(1):tel()); $("#luvWa").href=wa();
@@ -254,16 +341,16 @@ function renderAuth(){
 
 if(!configured){
   $("#cfgnote").innerHTML=`<div class="note">Firebase is not set up yet. Paste your Firebase config in index.html to enable login, admin panel and live data.</div>`;
-  render(); renderAuth();
-  $("#login")?.addEventListener("click",()=>toast("Set up Firebase first"));
+  ready=true;render();renderAuth();route();
 }else{
   const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
   statsRef=doc(db,"stats","main");
   onSnapshot(statsRef,s=>{count=s.exists()?(s.data().count||0):0;render()});
   onSnapshot(doc(db,"settings","site"),s=>{site={...DEF,...(s.data()||{})};render()});
-  onSnapshot(query(collection(db,"items"),orderBy("created","desc")),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   onAuthStateChanged(auth,async u=>{
-    user=u; isAdmin=!!u&&ADMIN_EMAILS.includes((u.email||"").toLowerCase()); renderAuth();
+    user=u; isAdmin=!!u&&ADMIN_EMAILS.includes((u.email||"").toLowerCase()); renderAuth(); ready=true; route();
+    if(u&&!stopItems)stopItems=onSnapshot(query(collection(db,"items"),orderBy("created","desc")),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>toast("Could not load downloads"));
+    if(!u&&stopItems){stopItems();stopItems=null;items=[];render()}
     if(u){
       try{
         const uref=doc(db,"users",u.uid), ex=await getDoc(uref);
@@ -281,7 +368,8 @@ if(!configured){
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button,a"); if(!t)return;
-  if(t.id==="login"){
+  if(t.id==="login"||t.dataset.login!==undefined){
+    if(!auth){toast("Set up Firebase first");return}
     try{
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({prompt:"select_account"});
@@ -302,22 +390,27 @@ document.addEventListener("click",async e=>{
   if(t.id==="out"){await signOut(auth)}
   if(t.id==="openAdmin"){openAdmin()}
   if(t.dataset.c){cat=t.dataset.c;render()}
-  if(t.dataset.go){const i=items.find(x=>x.id===t.dataset.go);if(i)window.open(i.url,"_blank","noopener")}
+  if(t.dataset.go&&user){const i=items.find(x=>x.id===t.dataset.go);if(i)window.open(i.url,"_blank","noopener")}
   if(t.dataset.e){const i=items.find(x=>x.id===t.dataset.e),f=$("#itemForm");for(const k of["title","cat","desc","url","ver","size","price"])f[k].value=i[k]||"";f.id.value=i.id;scrollTo({top:0,behavior:"smooth"})}
   if(t.dataset.d&&confirm("Delete this item?")){await deleteDoc(doc(db,"items",t.dataset.d));toast("Deleted")}
-  if(t.dataset.t){$$("#atabs button").forEach(b=>b.classList.toggle("on",b===t));["a1","a2","a3","a4"].forEach(id=>$("#"+id).hidden=id!==t.dataset.t);if(t.dataset.t==="a3")loadUsers()}
+  if(t.dataset.ee){const v=site.events.find(x=>x.id===t.dataset.ee),f=$("#evForm");for(const k of["id","title","date","desc","link"])f[k].value=v[k]||""}
+  if(t.dataset.ed&&confirm("Delete this event?"))save(["settings","site"],{events:site.events.filter(x=>x.id!==t.dataset.ed)},"Deleted");
+  if(t.dataset.t){$$("#atabs button").forEach(b=>b.classList.toggle("on",b===t));["a1","a2","a3","a4","a5"].forEach(id=>$("#"+id).hidden=id!==t.dataset.t);if(t.dataset.t==="a3")loadUsers()}
 });
 
 function openAdmin(){
   $("#site").style.display="none";$("#admin").style.display="block";
   $("#adminWho").textContent="Signed in as "+user.email;
   const f=$("#luvForm");f.luvTitle.value=site.luvTitle;f.luvPrice.value=site.luvPrice;f.luvDesc.value=site.luvDesc;f.luvFeat.value=site.luvFeat;
-  $("#countForm").count.value=count;$("#siteForm").contact.value=site.contact;$("#siteForm").cats.value=site.cats;
+  $("#countForm").count.value=count;$("#siteForm").contact.value=site.contact;$("#siteForm").heroImg.value=site.heroImg;$("#siteForm").cats.value=site.cats;
   getDoc(statsRef).then(s=>{if(!s.exists())setDoc(statsRef,{count:0})});
   scrollTo(0,0);
 }
 function closeAdmin(){$("#admin").style.display="none";$("#site").style.display="block"}
 $("#closeAdmin").onclick=closeAdmin;
+addEventListener("hashchange",()=>{closeAdmin();route();scrollTo({top:0,behavior:"instant"})});
+document.querySelectorAll("nav a,.logo").forEach(a=>a.addEventListener("click",closeAdmin));
+route();
 
 async function loadUsers(){
   const s=await getDocs(collection(db,"users"));
@@ -336,7 +429,12 @@ $("#itemForm").onsubmit=async e=>{e.preventDefault();const f=e.target,d={};
   }catch(x){toast("Not allowed – check admin email & rules")}};
 $("#resetItem").onclick=()=>{const f=$("#itemForm");f.reset();f.id.value=""};
 $("#luvForm").onsubmit=e=>{e.preventDefault();const f=e.target;save(["settings","site"],{luvTitle:f.luvTitle.value,luvPrice:f.luvPrice.value,luvDesc:f.luvDesc.value,luvFeat:f.luvFeat.value},"LUV V2Ray saved")};
-$("#siteForm").onsubmit=e=>{e.preventDefault();const f=e.target;save(["settings","site"],{contact:f.contact.value,cats:f.cats.value},"Site saved")};
+$("#siteForm").onsubmit=e=>{e.preventDefault();const f=e.target;save(["settings","site"],{heroImg:f.heroImg.value.trim(),contact:f.contact.value,cats:f.cats.value},"Site saved")};
+$("#evForm").onsubmit=async e=>{e.preventDefault();const f=e.target,v={};
+  for(const k of["id","title","date","desc","link"])v[k]=f[k].value.trim();
+  v.id=v.id||String(Date.now());
+  await save(["settings","site"],{events:[...(site.events||[]).filter(x=>x.id!==v.id),v]},"Event saved");f.reset();f.id.value=""};
+$("#evForm").onreset=e=>{e.target.id.value=""};
 $("#countForm").onsubmit=e=>{e.preventDefault();save(["stats","main"],{count:Math.max(0,parseInt(e.target.count.value)||0)},"Count updated")};
 if(location.hash==="#admin"){addEventListener("load",()=>setTimeout(()=>{if(isAdmin)openAdmin()},1500))}
 </script>
